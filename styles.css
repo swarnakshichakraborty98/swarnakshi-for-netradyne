@@ -26,7 +26,15 @@ a{color:var(--green)}
 .hero .btn:hover,.end .btn:hover{background:#ffd54d;border-color:#ffd54d}
 .btn.quiet{background:transparent;border-color:var(--green);color:var(--green)}
 .hero .btn.quiet,.end .btn.quiet{background:transparent;border-color:#fff;color:#fff}
-.road{margin-top:64px;height:64px;background:linear-gradient(90deg,var(--yellow) 60%,transparent 0) 0 50%/96px 6px repeat-x,#1d272d}
+.road{position:relative;margin-top:96px;height:72px;background:#1d272d}
+.lines{position:absolute;inset:0;overflow:hidden}
+.lines::before{content:"";position:absolute;left:0;right:-96px;top:45px;height:6px;background:linear-gradient(90deg,var(--yellow) 60%,transparent 0) 0 0/96px 6px repeat-x;animation:drive .9s linear infinite}
+.truck{position:absolute;left:max(20px,calc(50% - 540px));top:-46px}
+.truck .body{animation:bump .9s ease-in-out infinite}
+.truck .wheel{animation:roll .7s linear infinite}
+@keyframes drive{to{transform:translateX(-96px)}}
+@keyframes bump{50%{transform:translateY(-1.5px)}}
+@keyframes roll{to{transform:rotate(360deg)}}
 .band{background:var(--band)}
 .module{display:grid;grid-template-columns:230px 1fr;gap:48px}
 .stops{list-style:none;padding:0;position:relative}
@@ -84,5 +92,5 @@ thead th{border-bottom:2px solid var(--ink)}
 .steps{grid-template-columns:1fr}.proof,.sheet .cols{grid-template-columns:1fr}.stage,.sheet{padding:24px}.block{padding-block:56px}.hero{padding-top:56px}}
 @media(max-width:600px){.top{flex-direction:column;align-items:start;gap:6px;padding-block:10px}.top nav{gap:6px 13px;font-size:.9rem;flex-wrap:wrap}html{scroll-padding-top:90px}}
 @media(max-width:600px){.sites{grid-template-columns:1fr}.sites a:nth-of-type(1){order:1}.sites p:nth-of-type(1){order:2;margin-bottom:28px}.sites a:nth-of-type(2){order:3}.sites p:nth-of-type(2){order:4}table{min-width:0}table,tbody,tr,th,td{display:block}thead{display:none}tr{border-bottom:1px solid var(--line);padding:14px 0}tbody th,tbody td{border:0;padding:2px 0}tbody td:last-child::before{content:'If it is low: ';font-weight:600}}
-@media(prefers-reduced-motion:reduce){html{scroll-behavior:auto}}
+@media(prefers-reduced-motion:reduce){.lines::before,.truck *{animation:none!important}html{scroll-behavior:auto}}
 @media print{body{font-size:11pt}.top,.hero,#module,#plan,#work,.end,.head-row,.skip{display:none!important}.band{background:none}.block{padding:0}.sheet{padding:16px 0}.wrap{width:100%}@page{margin:16mm}}
