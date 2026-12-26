@@ -76,7 +76,7 @@ table{border-collapse:collapse;width:100%;min-width:640px}
 th,td{text-align:left;padding:14px 20px 12px 0;border-bottom:1px solid var(--line);vertical-align:top}
 thead th{border-bottom:2px solid var(--ink)}
 .proof{display:grid;grid-template-columns:repeat(3,1fr);gap:36px 40px}
-.proof p{margin-top:8px}.edu{margin-top:40px;font-weight:600}
+.proof p{margin-top:8px}.cases{background:#fff;border-radius:14px;padding:32px;margin-top:48px}.cases h3{font-size:1.4rem}.cases p{margin-top:12px;max-width:68ch}.edu{margin-top:40px;font-weight:600}
 .end{background:var(--deep);color:#fff;padding-block:80px}
 .end a:not(.btn){color:#fff}.end h2{margin-bottom:24px}
 @media(max-width:820px){.module{grid-template-columns:1fr;gap:20px}.stops{display:flex;justify-content:space-between}.stops li{padding:0;flex:1;height:32px}.stops li:not(:last-child)::before{left:28px;right:0;top:12px;bottom:auto;width:auto;height:4px}.stops li:last-child{flex:0 0 28px}.stops button{position:absolute;inset:0;width:28px;font-size:0}.stops button::before{font-size:.85rem}
